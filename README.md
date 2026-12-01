@@ -28,7 +28,7 @@ mcp-analyzer daily --interval 60
 uvicorn mcp_analyzer.web:app          # pages: /  /grid  /query/{id}  /experiments
 ```
 
-`crontab.example` has the schedule: the daily run, the weekly repeat block, and an hourly purge.
+Runs are started by hand for now: `scripts/run.sh daily` (or `repeat`, `purge`). `crontab.example` uses the same script, with the probe lines commented out and only the hourly purge active. A lock stops a manual run and a cron run from overlapping.
 
 ## Tests
 
