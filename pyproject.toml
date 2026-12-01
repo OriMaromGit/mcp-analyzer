@@ -1,0 +1,22 @@
+[project]
+name = "mcp-analyzer"
+version = "0.1.0"
+description = "POC: measure how products rank for shopper needs in Shop MCP search results"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27", "psycopg[binary]>=3.1", "fastapi>=0.110", "uvicorn>=0.29", "jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+mcp-analyzer = "mcp_analyzer.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["mcp_analyzer"]
+
+[tool.setuptools.package-data]
+mcp_analyzer = ["schema.sql"]

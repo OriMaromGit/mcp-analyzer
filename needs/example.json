@@ -1,0 +1,12 @@
+[
+  {
+    "code": "quiet-open-office",
+    "text": "I work in an open office and need a keyboard that won't annoy the people next to me.",
+    "source": "llm-persona",
+    "holdout": false,
+    "phrasings": [
+      {"agent": "example", "query": "quiet mechanical keyboard for office"},
+      {"agent": "example", "query": "silent keyboard open office"}
+    ]
+  }
+]

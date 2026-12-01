@@ -1,0 +1,7 @@
+# mcp-analyzer POC schedule (server time = UTC). Calls are spaced by --interval inside each run.
+# Daily probe run, capped at 150 calls/day; 60s spacing keeps one run to ~2.5h.
+15 14 * * *  cd /opt/mcp-analyzer && DATABASE_URL=postgresql:///mcp_analyzer mcp-analyzer daily --interval 60 >> log/daily.log 2>&1
+# Weekly noise block (Sunday): 10 phrasings x 3 identical repeats.
+15 4 * * 0   cd /opt/mcp-analyzer && DATABASE_URL=postgresql:///mcp_analyzer mcp-analyzer repeat --times 3 --sample 10 --interval 60 >> log/repeat.log 2>&1
+# Raw-response purge: anything older than 24h, every hour.
+5 * * * *    cd /opt/mcp-analyzer && DATABASE_URL=postgresql:///mcp_analyzer mcp-analyzer purge >> log/purge.log 2>&1
