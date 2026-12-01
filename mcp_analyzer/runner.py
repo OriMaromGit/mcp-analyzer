@@ -7,6 +7,7 @@ import random
 
 from psycopg.types.json import Jsonb
 
+from .db import purge_raw
 from .client import Blocked, McpError, ShopMcpClient
 from .derive import derive_rows
 
@@ -26,6 +27,7 @@ def calls_today(conn) -> int:
 
 def run(conn, client: ShopMcpClient, kind: str = "daily", repeats: int = 1,
         phrasings: list[dict] | None = None, cap: int | None = DAILY_CAP) -> int:
+    purge_raw(conn)  # runs are started by hand for now, so purge on every run too
     phrasings = phrasings if phrasings is not None else active_phrasings(conn)
     run_id = conn.execute("INSERT INTO run(kind) VALUES (%s) RETURNING id", (kind,)).fetchone()["id"]
     order = [(p, k) for k in range(repeats) for p in phrasings]
